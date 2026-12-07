@@ -14,6 +14,7 @@ import androidx.compose.runtime.mutableDoubleStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.lifecycle.Lifecycle
 import app.bananamaps.R
 import app.bananamaps.perf.FrameStats
 import org.maplibre.android.camera.CameraPosition
@@ -95,7 +96,12 @@ class MapController(private val provider: BasemapProvider = OpenFreeMapProvider)
         .zoom(14.6)
         .build()
 
-    fun createView(context: Context, onContentFrame: () -> Unit): View {
+    /**
+     * Creates the map view. Compose builds it after the Activity has already passed ON_START /
+     * ON_RESUME, so the MapView is brought up to the current [lifecycle] state here; later
+     * transitions are forwarded by MainActivity's observer.
+     */
+    fun createView(context: Context, lifecycle: Lifecycle, onContentFrame: () -> Unit): View {
         org.maplibre.android.MapLibre.getInstance(context)
         density = context.resources.displayMetrics.density
         val options = MapLibreMapOptions.createFromAttributes(context)
@@ -119,6 +125,10 @@ class MapController(private val provider: BasemapProvider = OpenFreeMapProvider)
             addView(view, FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT)
         }
         mapView = view
+        view.onCreate(null)
+        val st = lifecycle.currentState
+        if (st.isAtLeast(Lifecycle.State.STARTED)) view.onStart()
+        if (st.isAtLeast(Lifecycle.State.RESUMED)) view.onResume()
         view.addOnDidFinishRenderingFrameListener { _, stats ->
             frameStats.record(stats.renderingTime * 1000.0, stats.encodingTime * 1000.0)
         }

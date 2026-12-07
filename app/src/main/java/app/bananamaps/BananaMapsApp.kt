@@ -200,8 +200,9 @@ fun normalizeBearing(b: Double): Double {
 
 @Composable
 private fun MapHost(state: AppState, backdrop: MapBackdrop) {
+    val lifecycle = androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
     AndroidView(
-        factory = { ctx -> state.map.createView(ctx, onContentFrame = backdrop::onContentInvalidated) },
+        factory = { ctx -> state.map.createView(ctx, lifecycle, onContentFrame = backdrop::onContentInvalidated) },
         modifier = Modifier.fillMaxSize().mapBackdropSource(backdrop),
     )
 }

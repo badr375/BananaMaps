@@ -47,7 +47,10 @@ class SheetState(private val scope: CoroutineScope) {
     var target by mutableIntStateOf(Detent.Collapsed.ordinal)
         private set
 
-    val height: Float get() = if (dragging) dragHeight else anim.value
+    /** Holds the detent height until the first snap lands, so the very first frame is correct. */
+    private var pendingSnap by mutableStateOf<Float?>(null)
+
+    val height: Float get() = if (dragging) dragHeight else pendingSnap ?: anim.value
     val isDragging: Boolean get() = dragging
     val targetDetent: Detent get() = Detent.entries[target]
 
@@ -62,7 +65,9 @@ class SheetState(private val scope: CoroutineScope) {
         detentHeights = listOf(collapsed, medium, large)
         overscrollDimension = screenHeight * 0.3f
         if (changed && !dragging) {
-            scope.launch { anim.snapTo(detentHeights[target]) }
+            val h = detentHeights[target]
+            pendingSnap = h
+            scope.launch { anim.snapTo(h); if (pendingSnap == h) pendingSnap = null }
         }
     }
 
@@ -77,9 +82,11 @@ class SheetState(private val scope: CoroutineScope) {
     private fun progress(a: Float, b: Float): Float = if (b <= a) 0f else ((height - a) / (b - a)).coerceIn(0f, 1f)
 
     fun startDrag() {
+        val h = height
+        pendingSnap = null
         settleJob?.cancel()
         scope.launch { anim.stop() }
-        rawDrag = height
+        rawDrag = h
         dragHeight = rawDrag
         dragging = true
     }
@@ -105,6 +112,7 @@ class SheetState(private val scope: CoroutineScope) {
 
     private fun settle(index: Int, velocityUp: Float) {
         val from = height
+        pendingSnap = null
         dragging = false
         target = index
         settleJob?.cancel()

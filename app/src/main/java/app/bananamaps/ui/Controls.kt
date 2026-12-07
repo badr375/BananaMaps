@@ -58,9 +58,13 @@ fun MapControlStack(
     val topPress = rememberGlassPressState()
     val bottomPress = rememberGlassPressState()
     // One capsule, but the press of either half drives the shared material.
-    val shared = object : app.bananamaps.glass.GlassInteraction {
-        override val press: Float get() = maxOf(topPress.press, bottomPress.press)
-        override val touch: Offset get() = if (topPress.press >= bottomPress.press) topPress.touch else bottomPress.touch + Offset(0f, 0f)
+    val lowerHalfY = with(androidx.compose.ui.platform.LocalDensity.current) { (ButtonHeight + 0.5.dp).toPx() }
+    val shared = androidx.compose.runtime.remember(topPress, bottomPress, lowerHalfY) {
+        object : app.bananamaps.glass.GlassInteraction {
+            override val press: Float get() = maxOf(topPress.press, bottomPress.press)
+            override val touch: Offset
+                get() = if (topPress.press >= bottomPress.press) topPress.touch else bottomPress.touch + Offset(0f, lowerHalfY)
+        }
     }
     Column(
         modifier
