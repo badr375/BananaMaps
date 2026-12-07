@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- banana-curved road -->
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="11" android:strokeLineCap="round"
+        android:pathData="M30,34c2,26 18,42 48,42" />
+    <path android:strokeColor="#F6C343" android:strokeWidth="7" android:strokeLineCap="round"
+        android:pathData="M30,34c2,26 18,42 48,42" />
+    <!-- location pin -->
+    <path android:fillColor="#E8453C"
+        android:pathData="M64,26c-7.2,0 -13,5.8 -13,13c0,9.4 13,21 13,21s13,-11.6 13,-21c0,-7.2 -5.8,-13 -13,-13z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M64,39m-4.6,0a4.6,4.6 0,1 1,9.2 0a4.6,4.6 0,1 1,-9.2 0" />
+</vector>

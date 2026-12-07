@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Heading beam: a 70° wedge with a radial alpha falloff, pointing up (north = heading). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="96dp" android:height="96dp" android:viewportWidth="96" android:viewportHeight="96">
+    <path android:pathData="M48,48 L21.2,9.7 A46.8,46.8 0 0,1 74.8,9.7 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="radial" android:centerX="48" android:centerY="48" android:gradientRadius="46">
+                <item android:offset="0.0" android:color="#990A84FF" />
+                <item android:offset="0.35" android:color="#660A84FF" />
+                <item android:offset="1.0" android:color="#000A84FF" />
+            </gradient>
+        </aapt:attr>
+    </path>
+</vector>

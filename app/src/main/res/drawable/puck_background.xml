@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- White ring with a soft, layered contact shadow (vector drawables cannot blur; three
+     concentric translucent discs approximate a Gaussian falloff). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="28dp" android:height="28dp" android:viewportWidth="28" android:viewportHeight="28">
+    <path android:fillColor="#0D000000" android:pathData="M14,14.6m-13,0a13,13 0,1 1,26 0a13,13 0,1 1,-26 0" />
+    <path android:fillColor="#14000000" android:pathData="M14,14.4m-11.6,0a11.6,11.6 0,1 1,23.2 0a11.6,11.6 0,1 1,-23.2 0" />
+    <path android:fillColor="#1F000000" android:pathData="M14,14.2m-10.6,0a10.6,10.6 0,1 1,21.2 0a10.6,10.6 0,1 1,-21.2 0" />
+    <path android:fillColor="#FFFFFF" android:pathData="M14,14m-10,0a10,10 0,1 1,20 0a10,10 0,1 1,-20 0" />
+</vector>
