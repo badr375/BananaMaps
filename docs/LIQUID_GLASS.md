@@ -38,9 +38,9 @@ Apple's material keeps glyphs legible over any background. Here the glass remaps
 
 | Material | Band | Amount | Effect |
 |---|---|---|---|
-| Light controls | [0.70, 1.00] | 0.60 | Effective background Y ≳ 0.66 for black-ish glyphs |
+| Light controls | [0.74, 1.00] | 0.60 | Effective background Y ≳ 0.68 for black-ish glyphs |
 | Dark controls | [0.04, 0.30] | 0.70 | Effective background Y ≲ 0.33 for white glyphs |
-| Light sheet | [0.80, 1.00] | 0.80 | Text-heavy content |
+| Light sheet | [0.82, 1.00] | 0.80 | Text-heavy content; blur 22 dp, tint 0.48 → 0.90 as it expands |
 
 WCAG contrast is (L₁ + 0.05)/(L₂ + 0.05). For the light control with Y_bg ≥ 0.66 and glyph #1C1C1E (Y ≈ 0.012), the ratio is ≥ 11:1 in the worst case. This analysis covers the luminance remap only. Highlights add brightness, which only helps dark glyphs. The secondary-label colours still need on-device verification.
 

@@ -124,11 +124,12 @@ data class GlassStyle(
 ) {
     companion object {
         fun control(dark: Boolean, radius: Dp = 1000.dp) = if (!dark) {
-            GlassStyle(cornerRadius = radius)
+            // Emulator review: saturation > 1.2 turned water-backed glass cyan; keep vibrancy mild.
+            GlassStyle(cornerRadius = radius, saturation = 1.08f, tintAmount = 0.16f, lumaLo = 0.74f)
         } else {
             GlassStyle(
                 cornerRadius = radius, tint = Color(0xFF1C1C1E), tintAmount = 0.22f,
-                lumaLo = 0.04f, lumaHi = 0.30f, lumaAmount = 0.70f, saturation = 1.25f,
+                lumaLo = 0.04f, lumaHi = 0.30f, lumaAmount = 0.70f, saturation = 1.08f,
                 specular = 0.22f, rim = 0.40f, shadow = 0.30f, dark = true, fallback = Color(0xF22C2C2E),
             )
         }
@@ -136,16 +137,16 @@ data class GlassStyle(
         /** The search sheet: thicker diffusion; [opacity] 0..1 grows as the sheet expands. */
         fun sheet(dark: Boolean, radius: Dp, opacity: Float) = if (!dark) {
             GlassStyle(
-                cornerRadius = radius, bezel = 22.dp, depth = 22.dp, magnify = 1.0f, blur = 12.dp,
-                tint = Color(0xFFF7F7F9), tintAmount = 0.22f + 0.58f * opacity,
-                lumaLo = 0.80f, lumaHi = 1.0f, lumaAmount = 0.80f, saturation = 1.4f,
+                cornerRadius = radius, bezel = 18.dp, depth = 18.dp, magnify = 1.0f, blur = 22.dp,
+                tint = Color(0xFFF7F7F9), tintAmount = 0.48f + 0.42f * opacity,
+                lumaLo = 0.82f, lumaHi = 1.0f, lumaAmount = 0.80f, saturation = 1.05f,
                 specular = 0.20f, rim = 0.50f, shadow = 0.14f, shadowRadius = 20.dp, shadowOffsetY = 2.dp,
             )
         } else {
             GlassStyle(
-                cornerRadius = radius, bezel = 22.dp, depth = 22.dp, magnify = 1.0f, blur = 12.dp,
-                tint = Color(0xFF1C1C1E), tintAmount = 0.30f + 0.55f * opacity,
-                lumaLo = 0.03f, lumaHi = 0.22f, lumaAmount = 0.80f, saturation = 1.25f,
+                cornerRadius = radius, bezel = 18.dp, depth = 18.dp, magnify = 1.0f, blur = 22.dp,
+                tint = Color(0xFF1C1C1E), tintAmount = 0.45f + 0.45f * opacity,
+                lumaLo = 0.03f, lumaHi = 0.22f, lumaAmount = 0.80f, saturation = 1.05f,
                 specular = 0.16f, rim = 0.38f, shadow = 0.32f, shadowRadius = 20.dp, shadowOffsetY = 2.dp,
                 dark = true, fallback = Color(0xF21C1C1E),
             )

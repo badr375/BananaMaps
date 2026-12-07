@@ -155,7 +155,13 @@ fun BananaMapsScreen(
                 .offset { IntOffset(16.dp.roundToPx(), -(state.sheet.height + 6.dp.toPx()).roundToInt()) }
                 .graphicsLayer { alpha = controlsAlpha() }
                 .clickable { state.sheet.animateTo(app.bananamaps.sheet.Detent.Large) },
-            style = LocalBmType.current.caption2.copy(color = colors.secondaryLabel),
+            style = LocalBmType.current.caption2.copy(
+                color = colors.secondaryLabel,
+                // Halo keeps the attribution legible over labels and roads (map-label convention).
+                shadow = androidx.compose.ui.graphics.Shadow(
+                    color = if (dark) Color(0xE6000000) else Color(0xF2FFFFFF), blurRadius = 6f,
+                ),
+            ),
         )
 
         // ---- search sheet ----------------------------------------------------------------------
