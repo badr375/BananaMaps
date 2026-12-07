@@ -121,11 +121,13 @@ class OpticalGlassTest {
         val after = capture("optical_after")
 
         val insideAfter = row(after, cy, cx - 120, cx + 120)
-        val measured = bestShift(inside, insideAfter, maxLag = 30)
+        // Search windows stay below half a stripe period, otherwise a periodic pattern aliases
+        // (a +10 px shift is indistinguishable from 10 − period).
+        val measured = bestShift(inside, insideAfter, maxLag = (periodPx * 1.5f / 2f).toInt() - 1)
         // Content moved +10 px under a 1.5× lens → the image inside moves ≈ +15 px.
         assertEquals("refracted image must follow the moving content", shift * 1.5, measured.toDouble(), 3.0)
         val outsideAfter = row(after, cy, 0, before.width / 6)
-        assertEquals("unrefracted image moves 1:1", shift.toDouble(), bestShift(outside, outsideAfter, 30).toDouble(), 2.0)
+        assertEquals("unrefracted image moves 1:1", shift.toDouble(), bestShift(outside, outsideAfter, (periodPx / 2f).toInt() - 1).toDouble(), 2.0)
     }
 
     private fun capture(name: String): Bitmap {
